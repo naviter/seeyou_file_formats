@@ -1,19 +1,23 @@
 ---
 title: SeeYou Task QR Code specification
 description: SeeYou Task QR Code specification file, Copyright © 2026, Naviter d.o.o. All Rights Reserved
-date: 2026-11-23
-version: 3.0.0
+date: 2026-12-10
+version: 3.0.1
 header: ${title} - Naviter d.o.o.
 footer: Page ${pageNo} of ${pageCount}
 ---
 
 # SeeYou Task QR Code specification
 
-*Copyright © 2026-11-23, Naviter d.o.o. All Rights Reserved. Version 3.0.0*
+*Copyright © 2026-12-10, Naviter d.o.o. All Rights Reserved. Version 3.0.1*
 
 The Task QR Code format is used to share tasks between devices equipped with a QR Code scanner or a camera. This file format was originally developed by XCTrack for use in their software. This document follows the version 2 format of the [XCTrack specification](https://xctrack.org/Competition_Interfaces.html) and describes the Naviter extension used by SeeYou Navigator, Oudie N and Omni.
 
 The Naviter extension allows all sports and all task types to be supported by this specification. Not least, Hike and Fly for paragliding and Assigned Area Tasks for gliding are part of the extension. It uses XCTrack's extension mechanism (`"x"`), so tools that follow the XCTrack specification keep it.
+
+## Changes in 3.0.1
+
+- SeeYou Navigator writes the Naviter sector on every turnpoint, a cylinder (`{"a1":180}`) and a line (`{"l":1}`) too. The specification said a turnpoint without Naviter data has no `"x"`; it now says what Navigator writes (see [Extensions](#extensions-x)).
 
 ## Changes in 3.0.0
 
@@ -113,7 +117,7 @@ XCTrack's specification lets each maker add data in extension lists:
 - The task's `"x"` is a list of objects. Each has an `"id"` that names the maker and the version. Naviter's id is `"NAV"`.
 - A turnpoint's `"x"` is a list in the same order as the task's list, without the `"id"`. The Naviter sector of a turnpoint is at the position of `"NAV"` in the task's list.
 
-A writer that uses only the Naviter extension writes it as the first and only entry, for example `"x":[{"id":"NAV","v":3,"tt":10800}]` on the task and `"x":[{"a1":45,"a12":157.7}]` on a turnpoint. A turnpoint without Naviter data has no `"x"`. A reader finds `"NAV"` by its id, so other makers' entries may come before it.
+A writer that uses only the Naviter extension writes it as the first and only entry, for example `"x":[{"id":"NAV","v":3,"tt":10800}]` on the task and `"x":[{"a1":45,"a12":157.7}]` on a turnpoint. SeeYou Navigator writes the Naviter sector on every turnpoint of a task with the Naviter extension, a cylinder as `"x":[{"a1":180}]` and a line as `"x":[{"l":1}]` too. A reader takes a turnpoint without `"x"` (written by another tool) as XCTrack's cylinder. A reader finds `"NAV"` by its id, so other makers' entries may come before it.
 
 Before version 3.0.0, the Naviter data was in `"o"` on the task and on each turnpoint (and `"na_o"` in version 1). Readers should still read it when the task has no `"NAV"` extension.
 
